@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Chat</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h2>Docker Chat</h2>
+    <div id="messages"></div>
+    <input id="msg" autocomplete="off" placeholder="Type a message..." />
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        const socket = io();
+
+        socket.on("message", function(msg) {
+            let div = document.getElementById("messages");
+            div.innerHTML += "<p>" + msg + "</p>";
+        });
+
+        function sendMessage() {
+            let msg = document.getElementById("msg").value;
+            socket.send(msg);
+            document.getElementById("msg").value = "";
+        }
+    </script>
+</body>
+</html>
